@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7f6f1">
-  <title>Evidence inspector · TraceQA</title>
+  <title>Neuro-Symbolic Reasoning for Multi-Step Question Answering</title>
   <style>:root {
   color-scheme: light;
   --paper: #f7f6f1;
@@ -215,7 +215,7 @@ thead th { font-weight: 500; }
     <section id="inspector-view" aria-labelledby="inspector-heading">
       <div class="page-heading">
         <div>
-          <h1 id="inspector-heading">Evidence inspector<span>.</span></h1>
+          <h1 id="inspector-heading">Neuro-Symbolic Reasoning for Multi-Step Question Answering</h1>
           <p>Compare model answers on the same facts, then inspect the graph paths behind them.</p>
         </div>
         <div class="run-label" id="model-label" hidden>
@@ -313,6 +313,7 @@ thead th { font-weight: 500; }
 <script>"use strict";
 
 const byId = (id) => document.getElementById(id);
+const projectTitle = byId("inspector-heading").textContent;
 const state = { cases: [], run: null, pending: null, metricsLoaded: false, metricsPending: false };
 
 function element(tag, text, className) {
@@ -353,7 +354,7 @@ function changeView() {
   const inactive = byId(results ? "inspector-link" : "results-link");
   active.setAttribute("aria-current", "page");
   inactive.removeAttribute("aria-current");
-  document.title = `${results ? "Benchmark results" : "Evidence inspector"} · TraceQA`;
+  document.title = results ? `Benchmark results · ${projectTitle}` : projectTitle;
   if (results && !state.metricsLoaded) loadMetrics();
 }
 
